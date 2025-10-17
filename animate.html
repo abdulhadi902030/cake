@@ -1,0 +1,383 @@
+<html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Animation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&amp;family=Poppins:wght@300;400;600&amp;display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: #0a0a1a;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        
+        .number-18 {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 12rem;
+            font-weight: bold;
+            color: transparent;
+            background: linear-gradient(135deg, #ff6ec7, #7873f5, #4a00e0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            text-shadow: 0 0 20px rgba(255, 110, 199, 0.8);
+            opacity: 0;
+            animation: fadeInScale 1s forwards 0.5s;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .happy-text {
+            position: absolute;
+            top: 20%;  
+           left: -100%;
+            font-size: 4rem;
+            color: #ff6ec7;
+            text-shadow: 0 0 10px #ff00ff, 0 0 20px #ff00ff;
+            animation: slideInBounce 1s forwards 1s;
+            font-family: 'Dancing Script', cursive;
+        }
+        
+        .birthday-text-celebration {
+            position: absolute;
+            top: 65%;
+            right: -100%;
+            font-size: 4rem;
+            color: #7873f5;
+            text-shadow: 0 0 10px #4a00e0, 0 0 20px #4a00e0;
+            animation: slideInGlow 1s forwards 1.5s;
+            font-family: 'Dancing Script', cursive;
+        }
+        
+        
+        
+        .background {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            background: radial-gradient(circle at center, #1a0b2e, #0a0a1a);
+            overflow: hidden;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background-color: rgba(255, 255, 255, 0.7);
+            border-radius: 50%;
+            box-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
+            animation: float 10s infinite ease-in-out;
+        }
+        
+        
+        @keyframes flicker {
+            0%, 100% { transform: scale(1) translateY(0); opacity: 1; }
+            50% { transform: scale(1.1) translateY(-2px); opacity: 0.9; }
+        }
+        
+        @keyframes glow {
+            0% { text-shadow: 0 0 10px #ff00ff, 0 0 20px #ff00ff; }
+            100% { text-shadow: 0 0 15px #ff00ff, 0 0 30px #ff00ff, 0 0 40px #ff00ff; }
+        }
+        
+        @keyframes fadeInScale {
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+            100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        }
+        
+        @keyframes slideInBounce {
+            0% { left: -100%; }
+            70% { left: 10%; }
+            85% { left: 5%; }
+            100% { left: 10%; }
+        }
+        
+        @keyframes slideInGlow {
+            0% { right: -100%; }
+            70% { right: 10%; }
+            85% { right: 5%; }
+            100% { right: 10%; }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+        
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0.5); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(-100vh) scale(1); opacity: 0; }
+        }
+        
+        /* fireworks */
+        
+.pyro > .before, .pyro > .after {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  box-shadow: 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff;
+  -moz-animation: 1s bang ease-out infinite backwards, 1s gravity ease-in infinite backwards, 5s position linear infinite backwards;
+  -webkit-animation: 1s bang ease-out infinite backwards, 1s gravity ease-in infinite backwards, 5s position linear infinite backwards;
+  -o-animation: 1s bang ease-out infinite backwards, 1s gravity ease-in infinite backwards, 5s position linear infinite backwards;
+  -ms-animation: 1s bang ease-out infinite backwards, 1s gravity ease-in infinite backwards, 5s position linear infinite backwards;
+  animation: 1s bang ease-out infinite backwards, 1s gravity ease-in infinite backwards, 5s position linear infinite backwards;
+}
+
+.pyro > .after {
+  -moz-animation-delay: 1.25s, 1.25s, 1.25s;
+  -webkit-animation-delay: 1.25s, 1.25s, 1.25s;
+  -o-animation-delay: 1.25s, 1.25s, 1.25s;
+  -ms-animation-delay: 1.25s, 1.25s, 1.25s;
+  animation-delay: 1.25s, 1.25s, 1.25s;
+  -moz-animation-duration: 1.25s, 1.25s, 6.25s;
+  -webkit-animation-duration: 1.25s, 1.25s, 6.25s;
+  -o-animation-duration: 1.25s, 1.25s, 6.25s;
+  -ms-animation-duration: 1.25s, 1.25s, 6.25s;
+  animation-duration: 1.25s, 1.25s, 6.25s;
+}
+
+@-webkit-keyframes bang {
+  to {
+    box-shadow: -93px -222.6666666667px #80ff00, -36px -166.6666666667px #ff009d, -176px -202.6666666667px #8400ff, -249px -283.6666666667px #ffae00, 57px -385.6666666667px #ff0062, -227px -312.6666666667px #ff0095, 234px -395.6666666667px #ff8000, -165px -196.6666666667px #00ddff, 117px -117.6666666667px #ff5100, 22px -26.6666666667px #00ff88, -49px -364.6666666667px #ffc800, -49px -394.6666666667px #00ccff, 173px 68.3333333333px #ffa200, -244px -398.6666666667px #ff0055, -138px -321.6666666667px #55ff00, 77px -61.6666666667px #ff002b, -141px -105.6666666667px #ff0037, 175px -197.6666666667px #ff6200, -142px 71.3333333333px #0d00ff, 237px -219.6666666667px #e600ff, 138px -345.6666666667px #ff1e00, -173px -179.6666666667px #ff003c, 231px -345.6666666667px #ff4400, -126px -369.6666666667px #00ff1e, -193px -221.6666666667px #0088ff, -245px -353.6666666667px #d5ff00, 17px -246.6666666667px #88ff00, 101px -331.6666666667px #8800ff, 216px -131.6666666667px #00e1ff, 199px -173.6666666667px #80ff00, 170px -63.6666666667px #00ff5e, -233px -372.6666666667px #ff00f7, 144px -156.6666666667px #ff00b3, 139px -130.6666666667px #ff00e1, -176px -328.6666666667px #ff0051, -128px -180.6666666667px #ff0044, -235px -51.6666666667px #bf00ff, -41px 70.3333333333px #ffcc00, -127px -234.6666666667px #1100ff, -77px 58.3333333333px #9dff00, 5px -237.6666666667px #cc00ff, 117px 15.3333333333px #fffb00, -30px -358.6666666667px #00ff48, -193px 8.3333333333px #ff006f, 208px -373.6666666667px #00d5ff, 89px 38.3333333333px #9900ff, 110px -127.6666666667px #f7ff00, -231px 55.3333333333px #00ffd0, -248px -160.6666666667px #00d5ff, -212px -271.6666666667px #ffaa00, 76px -199.6666666667px #ff00a2;
+  }
+}
+@-moz-keyframes bang {
+  to {
+    box-shadow: -93px -222.6666666667px #80ff00, -36px -166.6666666667px #ff009d, -176px -202.6666666667px #8400ff, -249px -283.6666666667px #ffae00, 57px -385.6666666667px #ff0062, -227px -312.6666666667px #ff0095, 234px -395.6666666667px #ff8000, -165px -196.6666666667px #00ddff, 117px -117.6666666667px #ff5100, 22px -26.6666666667px #00ff88, -49px -364.6666666667px #ffc800, -49px -394.6666666667px #00ccff, 173px 68.3333333333px #ffa200, -244px -398.6666666667px #ff0055, -138px -321.6666666667px #55ff00, 77px -61.6666666667px #ff002b, -141px -105.6666666667px #ff0037, 175px -197.6666666667px #ff6200, -142px 71.3333333333px #0d00ff, 237px -219.6666666667px #e600ff, 138px -345.6666666667px #ff1e00, -173px -179.6666666667px #ff003c, 231px -345.6666666667px #ff4400, -126px -369.6666666667px #00ff1e, -193px -221.6666666667px #0088ff, -245px -353.6666666667px #d5ff00, 17px -246.6666666667px #88ff00, 101px -331.6666666667px #8800ff, 216px -131.6666666667px #00e1ff, 199px -173.6666666667px #80ff00, 170px -63.6666666667px #00ff5e, -233px -372.6666666667px #ff00f7, 144px -156.6666666667px #ff00b3, 139px -130.6666666667px #ff00e1, -176px -328.6666666667px #ff0051, -128px -180.6666666667px #ff0044, -235px -51.6666666667px #bf00ff, -41px 70.3333333333px #ffcc00, -127px -234.6666666667px #1100ff, -77px 58.3333333333px #9dff00, 5px -237.6666666667px #cc00ff, 117px 15.3333333333px #fffb00, -30px -358.6666666667px #00ff48, -193px 8.3333333333px #ff006f, 208px -373.6666666667px #00d5ff, 89px 38.3333333333px #9900ff, 110px -127.6666666667px #f7ff00, -231px 55.3333333333px #00ffd0, -248px -160.6666666667px #00d5ff, -212px -271.6666666667px #ffaa00, 76px -199.6666666667px #ff00a2;
+  }
+}
+@-o-keyframes bang {
+  to {
+    box-shadow: -93px -222.6666666667px #80ff00, -36px -166.6666666667px #ff009d, -176px -202.6666666667px #8400ff, -249px -283.6666666667px #ffae00, 57px -385.6666666667px #ff0062, -227px -312.6666666667px #ff0095, 234px -395.6666666667px #ff8000, -165px -196.6666666667px #00ddff, 117px -117.6666666667px #ff5100, 22px -26.6666666667px #00ff88, -49px -364.6666666667px #ffc800, -49px -394.6666666667px #00ccff, 173px 68.3333333333px #ffa200, -244px -398.6666666667px #ff0055, -138px -321.6666666667px #55ff00, 77px -61.6666666667px #ff002b, -141px -105.6666666667px #ff0037, 175px -197.6666666667px #ff6200, -142px 71.3333333333px #0d00ff, 237px -219.6666666667px #e600ff, 138px -345.6666666667px #ff1e00, -173px -179.6666666667px #ff003c, 231px -345.6666666667px #ff4400, -126px -369.6666666667px #00ff1e, -193px -221.6666666667px #0088ff, -245px -353.6666666667px #d5ff00, 17px -246.6666666667px #88ff00, 101px -331.6666666667px #8800ff, 216px -131.6666666667px #00e1ff, 199px -173.6666666667px #80ff00, 170px -63.6666666667px #00ff5e, -233px -372.6666666667px #ff00f7, 144px -156.6666666667px #ff00b3, 139px -130.6666666667px #ff00e1, -176px -328.6666666667px #ff0051, -128px -180.6666666667px #ff0044, -235px -51.6666666667px #bf00ff, -41px 70.3333333333px #ffcc00, -127px -234.6666666667px #1100ff, -77px 58.3333333333px #9dff00, 5px -237.6666666667px #cc00ff, 117px 15.3333333333px #fffb00, -30px -358.6666666667px #00ff48, -193px 8.3333333333px #ff006f, 208px -373.6666666667px #00d5ff, 89px 38.3333333333px #9900ff, 110px -127.6666666667px #f7ff00, -231px 55.3333333333px #00ffd0, -248px -160.6666666667px #00d5ff, -212px -271.6666666667px #ffaa00, 76px -199.6666666667px #ff00a2;
+  }
+}
+@-ms-keyframes bang {
+  to {
+    box-shadow: -93px -222.6666666667px #80ff00, -36px -166.6666666667px #ff009d, -176px -202.6666666667px #8400ff, -249px -283.6666666667px #ffae00, 57px -385.6666666667px #ff0062, -227px -312.6666666667px #ff0095, 234px -395.6666666667px #ff8000, -165px -196.6666666667px #00ddff, 117px -117.6666666667px #ff5100, 22px -26.6666666667px #00ff88, -49px -364.6666666667px #ffc800, -49px -394.6666666667px #00ccff, 173px 68.3333333333px #ffa200, -244px -398.6666666667px #ff0055, -138px -321.6666666667px #55ff00, 77px -61.6666666667px #ff002b, -141px -105.6666666667px #ff0037, 175px -197.6666666667px #ff6200, -142px 71.3333333333px #0d00ff, 237px -219.6666666667px #e600ff, 138px -345.6666666667px #ff1e00, -173px -179.6666666667px #ff003c, 231px -345.6666666667px #ff4400, -126px -369.6666666667px #00ff1e, -193px -221.6666666667px #0088ff, -245px -353.6666666667px #d5ff00, 17px -246.6666666667px #88ff00, 101px -331.6666666667px #8800ff, 216px -131.6666666667px #00e1ff, 199px -173.6666666667px #80ff00, 170px -63.6666666667px #00ff5e, -233px -372.6666666667px #ff00f7, 144px -156.6666666667px #ff00b3, 139px -130.6666666667px #ff00e1, -176px -328.6666666667px #ff0051, -128px -180.6666666667px #ff0044, -235px -51.6666666667px #bf00ff, -41px 70.3333333333px #ffcc00, -127px -234.6666666667px #1100ff, -77px 58.3333333333px #9dff00, 5px -237.6666666667px #cc00ff, 117px 15.3333333333px #fffb00, -30px -358.6666666667px #00ff48, -193px 8.3333333333px #ff006f, 208px -373.6666666667px #00d5ff, 89px 38.3333333333px #9900ff, 110px -127.6666666667px #f7ff00, -231px 55.3333333333px #00ffd0, -248px -160.6666666667px #00d5ff, -212px -271.6666666667px #ffaa00, 76px -199.6666666667px #ff00a2;
+  }
+}
+@keyframes bang {
+  to {
+    box-shadow: -93px -222.6666666667px #80ff00, -36px -166.6666666667px #ff009d, -176px -202.6666666667px #8400ff, -249px -283.6666666667px #ffae00, 57px -385.6666666667px #ff0062, -227px -312.6666666667px #ff0095, 234px -395.6666666667px #ff8000, -165px -196.6666666667px #00ddff, 117px -117.6666666667px #ff5100, 22px -26.6666666667px #00ff88, -49px -364.6666666667px #ffc800, -49px -394.6666666667px #00ccff, 173px 68.3333333333px #ffa200, -244px -398.6666666667px #ff0055, -138px -321.6666666667px #55ff00, 77px -61.6666666667px #ff002b, -141px -105.6666666667px #ff0037, 175px -197.6666666667px #ff6200, -142px 71.3333333333px #0d00ff, 237px -219.6666666667px #e600ff, 138px -345.6666666667px #ff1e00, -173px -179.6666666667px #ff003c, 231px -345.6666666667px #ff4400, -126px -369.6666666667px #00ff1e, -193px -221.6666666667px #0088ff, -245px -353.6666666667px #d5ff00, 17px -246.6666666667px #88ff00, 101px -331.6666666667px #8800ff, 216px -131.6666666667px #00e1ff, 199px -173.6666666667px #80ff00, 170px -63.6666666667px #00ff5e, -233px -372.6666666667px #ff00f7, 144px -156.6666666667px #ff00b3, 139px -130.6666666667px #ff00e1, -176px -328.6666666667px #ff0051, -128px -180.6666666667px #ff0044, -235px -51.6666666667px #bf00ff, -41px 70.3333333333px #ffcc00, -127px -234.6666666667px #1100ff, -77px 58.3333333333px #9dff00, 5px -237.6666666667px #cc00ff, 117px 15.3333333333px #fffb00, -30px -358.6666666667px #00ff48, -193px 8.3333333333px #ff006f, 208px -373.6666666667px #00d5ff, 89px 38.3333333333px #9900ff, 110px -127.6666666667px #f7ff00, -231px 55.3333333333px #00ffd0, -248px -160.6666666667px #00d5ff, -212px -271.6666666667px #ffaa00, 76px -199.6666666667px #ff00a2;
+  }
+}
+@-webkit-keyframes gravity {
+  to {
+    transform: translateY(200px);
+    -moz-transform: translateY(200px);
+    -webkit-transform: translateY(200px);
+    -o-transform: translateY(200px);
+    -ms-transform: translateY(200px);
+    opacity: 0;
+  }
+}
+@-moz-keyframes gravity {
+  to {
+    transform: translateY(200px);
+    -moz-transform: translateY(200px);
+    -webkit-transform: translateY(200px);
+    -o-transform: translateY(200px);
+    -ms-transform: translateY(200px);
+    opacity: 0;
+  }
+}
+@-o-keyframes gravity {
+  to {
+    transform: translateY(200px);
+    -moz-transform: translateY(200px);
+    -webkit-transform: translateY(200px);
+    -o-transform: translateY(200px);
+    -ms-transform: translateY(200px);
+    opacity: 0;
+  }
+}
+@-ms-keyframes gravity {
+  to {
+    transform: translateY(200px);
+    -moz-transform: translateY(200px);
+    -webkit-transform: translateY(200px);
+    -o-transform: translateY(200px);
+    -ms-transform: translateY(200px);
+    opacity: 0;
+  }
+}
+@keyframes gravity {
+  to {
+    transform: translateY(200px);
+    -moz-transform: translateY(200px);
+    -webkit-transform: translateY(200px);
+    -o-transform: translateY(200px);
+    -ms-transform: translateY(200px);
+    opacity: 0;
+  }
+}
+@-webkit-keyframes position {
+  0%, 19.9% {
+    margin-top: 10%;
+    margin-left: 40%;
+  }
+  20%, 39.9% {
+    margin-top: 40%;
+    margin-left: 30%;
+  }
+  40%, 59.9% {
+    margin-top: 20%;
+    margin-left: 70%;
+  }
+  60%, 79.9% {
+    margin-top: 30%;
+    margin-left: 20%;
+  }
+  80%, 99.9% {
+    margin-top: 30%;
+    margin-left: 80%;
+  }
+}
+@-moz-keyframes position {
+  0%, 19.9% {
+    margin-top: 10%;
+    margin-left: 40%;
+  }
+  20%, 39.9% {
+    margin-top: 40%;
+    margin-left: 30%;
+  }
+  40%, 59.9% {
+    margin-top: 20%;
+    margin-left: 70%;
+  }
+  60%, 79.9% {
+    margin-top: 30%;
+    margin-left: 20%;
+  }
+  80%, 99.9% {
+    margin-top: 30%;
+    margin-left: 80%;
+  }
+}
+@-o-keyframes position {
+  0%, 19.9% {
+    margin-top: 10%;
+    margin-left: 40%;
+  }
+  20%, 39.9% {
+    margin-top: 40%;
+    margin-left: 30%;
+  }
+  40%, 59.9% {
+    margin-top: 20%;
+    margin-left: 70%;
+  }
+  60%, 79.9% {
+    margin-top: 30%;
+    margin-left: 20%;
+  }
+  80%, 99.9% {
+    margin-top: 30%;
+    margin-left: 80%;
+  }
+}
+@-ms-keyframes position {
+  0%, 19.9% {
+    margin-top: 10%;
+    margin-left: 40%;
+  }
+  20%, 39.9% {
+    margin-top: 40%;
+    margin-left: 30%;
+  }
+  40%, 59.9% {
+    margin-top: 20%;
+    margin-left: 70%;
+  }
+  60%, 79.9% {
+    margin-top: 30%;
+    margin-left: 20%;
+  }
+  80%, 99.9% {
+    margin-top: 30%;
+    margin-left: 80%;
+  }
+}
+@keyframes position {
+  0%, 19.9% {
+    margin-top: 10%;
+    margin-left: 40%;
+  }
+  20%, 39.9% {
+    margin-top: 40%;
+    margin-left: 30%;
+  }
+  40%, 59.9% {
+    margin-top: 20%;
+    margin-left: 70%;
+  }
+  60%, 79.9% {
+    margin-top: 30%;
+    margin-left: 20%;
+  }
+  80%, 99.9% {
+    margin-top: 30%;
+    margin-left: 80%;
+  }
+}
+       
+    </style>
+</head>
+<body cz-shortcut-listen="true">
+  <div class="main">    <div class="background" id="background"><div class="particle" style="left: 54.4104%; top: 75.902%; width: 1.36211px; height: 1.36211px; animation-delay: 9.66123s;"></div><div class="particle" style="left: 32.3724%; top: 10.1838%; width: 2.29763px; height: 2.29763px; animation-delay: 2.7022s;"></div><div class="particle" style="left: 37.2462%; top: 64.9824%; width: 1.48781px; height: 1.48781px; animation-delay: 1.26721s;"></div><div class="particle" style="left: 51.7985%; top: 44.0656%; width: 3.43298px; height: 3.43298px; animation-delay: 3.97039s;"></div><div class="particle" style="left: 89.2116%; top: 96.2224%; width: 2.24737px; height: 2.24737px; animation-delay: 8.1337s;"></div><div class="particle" style="left: 33.3779%; top: 96.481%; width: 2.71858px; height: 2.71858px; animation-delay: 7.49057s;"></div><div class="particle" style="left: 50.034%; top: 44.0877%; width: 3.58834px; height: 3.58834px; animation-delay: 8.73781s;"></div><div class="particle" style="left: 18.4002%; top: 72.3938%; width: 2.73007px; height: 2.73007px; animation-delay: 4.47013s;"></div><div class="particle" style="left: 58.4835%; top: 83.9958%; width: 1.40628px; height: 1.40628px; animation-delay: 6.76923s;"></div><div class="particle" style="left: 67.6253%; top: 38.6565%; width: 1.52657px; height: 1.52657px; animation-delay: 2.37507s;"></div><div class="particle" style="left: 6.88927%; top: 3.97722%; width: 1.93491px; height: 1.93491px; animation-delay: 2.01356s;"></div><div class="particle" style="left: 25.209%; top: 45.593%; width: 1.62735px; height: 1.62735px; animation-delay: 0.622555s;"></div><div class="particle" style="left: 66.579%; top: 8.86874%; width: 3.02814px; height: 3.02814px; animation-delay: 7.4476s;"></div><div class="particle" style="left: 9.57178%; top: 21.7479%; width: 2.28375px; height: 2.28375px; animation-delay: 4.59726s;"></div><div class="particle" style="left: 41.9675%; top: 93.1843%; width: 3.02697px; height: 3.02697px; animation-delay: 7.17299s;"></div><div class="particle" style="left: 78.6881%; top: 92.8453%; width: 1.58723px; height: 1.58723px; animation-delay: 3.52109s;"></div><div class="particle" style="left: 82.1239%; top: 21.9675%; width: 3.61035px; height: 3.61035px; animation-delay: 8.06082s;"></div><div class="particle" style="left: 25.6228%; top: 14.2204%; width: 3.87821px; height: 3.87821px; animation-delay: 8.51742s;"></div><div class="particle" style="left: 21.2394%; top: 69.7282%; width: 1.69146px; height: 1.69146px; animation-delay: 7.51633s;"></div><div class="particle" style="left: 72.0633%; top: 41.299%; width: 1.13911px; height: 1.13911px; animation-delay: 5.74526s;"></div><div class="particle" style="left: 6.28129%; top: 92.7145%; width: 2.46258px; height: 2.46258px; animation-delay: 7.38476s;"></div><div class="particle" style="left: 91.4976%; top: 31.292%; width: 1.56856px; height: 1.56856px; animation-delay: 4.45128s;"></div><div class="particle" style="left: 96.1011%; top: 21.1568%; width: 2.34958px; height: 2.34958px; animation-delay: 7.06985s;"></div><div class="particle" style="left: 57.4357%; top: 87.6261%; width: 1.54875px; height: 1.54875px; animation-delay: 1.04374s;"></div><div class="particle" style="left: 82.1451%; top: 2.15431%; width: 1.96383px; height: 1.96383px; animation-delay: 8.20117s;"></div><div class="particle" style="left: 66.1375%; top: 20.5583%; width: 2.85173px; height: 2.85173px; animation-delay: 1.12912s;"></div><div class="particle" style="left: 4.69611%; top: 92.7089%; width: 2.13425px; height: 2.13425px; animation-delay: 9.91929s;"></div><div class="particle" style="left: 29.0547%; top: 53.7544%; width: 3.39174px; height: 3.39174px; animation-delay: 4.20007s;"></div><div class="particle" style="left: 22.9459%; top: 19.8006%; width: 1.63086px; height: 1.63086px; animation-delay: 0.906699s;"></div><div class="particle" style="left: 29.8283%; top: 93.2827%; width: 1.71647px; height: 1.71647px; animation-delay: 4.69346s;"></div><div class="particle" style="left: 48.5701%; top: 65.4678%; width: 1.08044px; height: 1.08044px; animation-delay: 2.80234s;"></div><div class="particle" style="left: 74.3882%; top: 93.2797%; width: 3.37264px; height: 3.37264px; animation-delay: 4.1977s;"></div><div class="particle" style="left: 35.7461%; top: 4.72277%; width: 3.52937px; height: 3.52937px; animation-delay: 5.18247s;"></div><div class="particle" style="left: 37.9293%; top: 61.6502%; width: 2.91342px; height: 2.91342px; animation-delay: 8.76274s;"></div><div class="particle" style="left: 91.5126%; top: 45.1685%; width: 1.25432px; height: 1.25432px; animation-delay: 5.61467s;"></div><div class="particle" style="left: 10.4594%; top: 47.5619%; width: 3.74895px; height: 3.74895px; animation-delay: 1.00082s;"></div><div class="particle" style="left: 0.785469%; top: 55.8306%; width: 1.66825px; height: 1.66825px; animation-delay: 2.04737s;"></div><div class="particle" style="left: 20.0812%; top: 96.4335%; width: 1.21546px; height: 1.21546px; animation-delay: 5.11864s;"></div><div class="particle" style="left: 46.7186%; top: 72.4076%; width: 1.32164px; height: 1.32164px; animation-delay: 6.35555s;"></div><div class="particle" style="left: 51.1147%; top: 18.0398%; width: 2.028px; height: 2.028px; animation-delay: 5.63855s;"></div><div class="particle" style="left: 87.1924%; top: 59.9045%; width: 1.05282px; height: 1.05282px; animation-delay: 5.73249s;"></div><div class="particle" style="left: 90.1666%; top: 77.6405%; width: 3.57679px; height: 3.57679px; animation-delay: 7.11879s;"></div><div class="particle" style="left: 63.2694%; top: 60.0502%; width: 1.84278px; height: 1.84278px; animation-delay: 1.59464s;"></div><div class="particle" style="left: 98.9362%; top: 27.0603%; width: 1.97643px; height: 1.97643px; animation-delay: 7.74117s;"></div><div class="particle" style="left: 59.8814%; top: 63.1276%; width: 3.55105px; height: 3.55105px; animation-delay: 8.92174s;"></div><div class="particle" style="left: 63.882%; top: 47.1295%; width: 2.70448px; height: 2.70448px; animation-delay: 2.76756s;"></div><div class="particle" style="left: 3.75287%; top: 6.84194%; width: 2.24187px; height: 2.24187px; animation-delay: 9.17335s;"></div><div class="particle" style="left: 28.1662%; top: 61.2555%; width: 3.53994px; height: 3.53994px; animation-delay: 8.35398s;"></div><div class="particle" style="left: 2.53182%; top: 14.641%; width: 3.7569px; height: 3.7569px; animation-delay: 6.99779s;"></div><div class="particle" style="left: 24.0879%; top: 33.1806%; width: 2.02893px; height: 2.02893px; animation-delay: 3.60166s;"></div><div class="particle" style="left: 71.8912%; top: 82.5194%; width: 3.01046px; height: 3.01046px; animation-delay: 2.52317s;"></div><div class="particle" style="left: 59.0631%; top: 1.20315%; width: 2.99748px; height: 2.99748px; animation-delay: 9.23057s;"></div><div class="particle" style="left: 54.5406%; top: 27.0825%; width: 1.0767px; height: 1.0767px; animation-delay: 9.12158s;"></div><div class="particle" style="left: 76.7487%; top: 45.7197%; width: 2.71708px; height: 2.71708px; animation-delay: 0.590216s;"></div><div class="particle" style="left: 80.4088%; top: 32.0192%; width: 3.04492px; height: 3.04492px; animation-delay: 9.31661s;"></div><div class="particle" style="left: 74.4167%; top: 91.5561%; width: 3.83249px; height: 3.83249px; animation-delay: 7.15508s;"></div><div class="particle" style="left: 21.6138%; top: 48.6544%; width: 3.90556px; height: 3.90556px; animation-delay: 2.98166s;"></div><div class="particle" style="left: 83.7479%; top: 31.186%; width: 1.03957px; height: 1.03957px; animation-delay: 6.39108s;"></div><div class="particle" style="left: 76.1076%; top: 47.9955%; width: 2.63892px; height: 2.63892px; animation-delay: 9.59938s;"></div><div class="particle" style="left: 16.6364%; top: 59.4659%; width: 1.81819px; height: 1.81819px; animation-delay: 5.78822s;"></div><div class="particle" style="left: 58.0561%; top: 66.5006%; width: 2.06927px; height: 2.06927px; animation-delay: 0.877472s;"></div><div class="particle" style="left: 82.0559%; top: 8.12154%; width: 2.01283px; height: 2.01283px; animation-delay: 5.83111s;"></div><div class="particle" style="left: 7.07178%; top: 21.8006%; width: 2.593px; height: 2.593px; animation-delay: 1.30753s;"></div><div class="particle" style="left: 70.1965%; top: 64.5171%; width: 3.73756px; height: 3.73756px; animation-delay: 2.17921s;"></div><div class="particle" style="left: 49.3722%; top: 3.5821%; width: 1.73266px; height: 1.73266px; animation-delay: 9.46065s;"></div><div class="particle" style="left: 90.5351%; top: 68.7687%; width: 2.89951px; height: 2.89951px; animation-delay: 7.45029s;"></div><div class="particle" style="left: 30.0729%; top: 18.7648%; width: 3.72961px; height: 3.72961px; animation-delay: 6.22896s;"></div><div class="particle" style="left: 85.8537%; top: 93.0564%; width: 1.69853px; height: 1.69853px; animation-delay: 0.597013s;"></div><div class="particle" style="left: 61.946%; top: 59.1908%; width: 3.75224px; height: 3.75224px; animation-delay: 6.00266s;"></div><div class="particle" style="left: 11.4996%; top: 74.8834%; width: 2.97304px; height: 2.97304px; animation-delay: 3.05765s;"></div><div class="particle" style="left: 13.9991%; top: 98.8556%; width: 2.20701px; height: 2.20701px; animation-delay: 7.78624s;"></div><div class="particle" style="left: 14.2593%; top: 86.3544%; width: 3.15238px; height: 3.15238px; animation-delay: 1.96932s;"></div><div class="particle" style="left: 42.2775%; top: 46.4775%; width: 1.34208px; height: 1.34208px; animation-delay: 6.54321s;"></div><div class="particle" style="left: 60.715%; top: 97.413%; width: 2.95591px; height: 2.95591px; animation-delay: 1.96954s;"></div><div class="particle" style="left: 65.5847%; top: 77.6715%; width: 2.01877px; height: 2.01877px; animation-delay: 6.54434s;"></div><div class="particle" style="left: 9.18318%; top: 27.486%; width: 2.96769px; height: 2.96769px; animation-delay: 3.93675s;"></div><div class="particle" style="left: 38.4959%; top: 58.2462%; width: 1.38821px; height: 1.38821px; animation-delay: 1.27986s;"></div><div class="particle" style="left: 0.748491%; top: 23.0629%; width: 1.25188px; height: 1.25188px; animation-delay: 3.91296s;"></div><div class="particle" style="left: 39.6308%; top: 0.879407%; width: 1.93158px; height: 1.93158px; animation-delay: 9.52386s;"></div><div class="particle" style="left: 28.6707%; top: 66.6559%; width: 1.89471px; height: 1.89471px; animation-delay: 7.61555s;"></div></div>
+    
+        
+        <div class="celebration active" id="celebration">
+            <div class="number-18">18</div>
+            <div class="happy-text">Happy</div>
+            <div class="birthday-text-celebration">Birthday</div>
+        </div>
+        
+        <div class="floating-hearts" id="floatingHearts"></div>
+
+      
+             <script>
+  window.console = window.console || function(t) {};
+</script>
+
+  
+  
+</head>
+
+<body translate="no">
+  <div class="pyro">
+  <div class="before"></div>
+  <div class="after"></div>
+</div>
+ 
+    </div>
+       
+    
+
+</body>
+</html>
+
+
